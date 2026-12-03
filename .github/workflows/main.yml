@@ -11,7 +11,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Auto-unzip if project ZIP was uploaded directly
+      - name: Auto-unzip and patch syntax
         run: |
           if [ ! -f "build.gradle" ] && ls *.zip 1> /dev/null 2>&1; then
             for f in *.zip; do
@@ -28,6 +28,7 @@ jobs:
           PROJECT_DIR=$(dirname "$BUILD_FILE")
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
           echo "Detected project directory: $PROJECT_DIR"
+          sed -i "s/'\"VortexBot\"'/'VortexBot'/g" "$PROJECT_DIR/src/main/java/com/vortex/client/modules/PvpBotModule.java"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
